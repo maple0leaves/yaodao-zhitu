@@ -4,6 +4,7 @@ import { NumericFormat, NumericFormatProps } from 'react-number-format'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import { cn } from '@/lib/utils'
+import { useTranslation } from 'react-i18next'
 
 export interface NumberInputProps extends Omit<NumericFormatProps, 'value' | 'onValueChange'> {
   stepper?: number
@@ -41,6 +42,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     ref
   ) => {
     const [value, setValue] = useState<number | undefined>(controlledValue ?? defaultValue)
+    const { t } = useTranslation()
 
     const handleIncrement = useCallback(() => {
       setValue((prev) =>
@@ -103,7 +105,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         />
         <div className="absolute top-0 right-0 bottom-0 flex flex-col">
           <Button
-            aria-label="Increase value"
+            aria-label={t('common.increase')}
             className="border-input h-1/2 rounded-l-none rounded-br-none border-b border-l px-2 focus-visible:relative"
             variant="outline"
             onClick={handleIncrement}
@@ -112,7 +114,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             <ChevronUp size={15} />
           </Button>
           <Button
-            aria-label="Decrease value"
+            aria-label={t('common.decrease')}
             className="border-input h-1/2 rounded-l-none rounded-tr-none border-b border-l px-2 focus-visible:relative"
             variant="outline"
             onClick={handleDecrement}

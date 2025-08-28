@@ -129,7 +129,7 @@ const LoginPage = () => {
         toast.success(t('login.successMessage'))
       }
 
-      // Navigate to home page after successful login
+      // Navigate to home after successful login
       navigate('/')
     } catch (error) {
       console.error('Login failed...', error)
@@ -145,7 +145,7 @@ const LoginPage = () => {
   }
 
   return (
-    <div className="flex h-screen w-screen items-center justify-center bg-gradient-to-br from-emerald-50 to-teal-100 dark:from-gray-900 dark:to-gray-800">
+    <div className="flex h-screen w-screen items-center justify-center bg-white">
       <div className="absolute top-4 right-4 flex items-center gap-2">
         <AppSettings className="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-md" />
       </div>
@@ -153,11 +153,11 @@ const LoginPage = () => {
         <CardHeader className="flex items-center justify-center space-y-2 pb-8 pt-6">
           <div className="flex flex-col items-center space-y-4">
             <div className="flex items-center gap-3">
-              <img src="logo.svg" alt="LightRAG Logo" className="h-12 w-12" />
+              <img src="diagnosis.jpg" alt="药道智图 Logo" className="h-12 w-12" />
               <ZapIcon className="size-10 text-emerald-400" aria-hidden="true" />
             </div>
             <div className="text-center space-y-2">
-              <h1 className="text-3xl font-bold tracking-tight">LightRAG</h1>
+              <h1 className="text-3xl font-bold tracking-tight">药道智图</h1>
               <p className="text-muted-foreground text-sm">
                 {t('login.description')}
               </p>

@@ -16,6 +16,10 @@
     "themeToggle": {
       "switchToLight": "切換至淺色主題",
       "switchToDark": "切換至深色主題"
+    },
+    "languageToggle": {
+      "switchToEnglish": "切換至英文",
+      "switchToChinese": "切換到中文"
     }
   },
   "login": {
@@ -36,7 +40,11 @@
     "cancel": "取消",
     "save": "儲存",
     "saving": "儲存中...",
-    "saveFailed": "儲存失敗"
+    "saveFailed": "儲存失敗",
+    "initializing": "初始化中...",
+    "close": "關閉",
+    "increase": "增加數值",
+    "decrease": "減少數值"
   },
   "documentPanel": {
     "clearDocuments": {
@@ -166,7 +174,8 @@
       "historyMessages": "歷史訊息",
       "errors": {
         "fetchFailed": "取得pipeline 狀態失敗\n{{error}}"
-      }
+      },
+      "noActiveJob": "無活躍工作"
     }
   },
   "graphPanel": {
@@ -412,5 +421,110 @@
     "prevPage": "上一頁",
     "nextPage": "下一頁",
     "lastPage": "最後一頁"
+  },
+  "home": {
+    "hero": {
+      "title": "歡迎使用 LightRAG",
+      "subtitle": "輕量級 RAG 系統，整合知識圖譜、檢索等功能。"
+    },
+    "actions": {
+      "getStarted": "進入應用",
+      "login": "登入",
+      "github": "GitHub"
+    }
+  },
+  "nav": {
+    "home": "首頁",
+    "diagnosis": "智慧診療",
+    "console": "控制台",
+    "inspection": "望診",
+    "olfaction": "聞診",
+    "inquiry": "問診",
+    "palpation": "切診",
+    "modelSettings": "模型設定"
+  },
+  "modelSettings": {
+    "title": "模型設定",
+    "description": "設定後端模型與對話行為。",
+    "model": "模型",
+    "host": "LLM 位址",
+    "stream": "串流回應",
+    "systemPrompt": "醫療對話前置提示",
+    "systemPromptPlaceholder": "為醫療對話設定常駐指令（不作為使用者訊息發送）。",
+    "olfactionTitle": "聞診（音訊）設定",
+    "enableAudioEnrich": "啟用音訊分析增強提示",
+    "targetSampleRate": "目標取樣率（Hz）",
+    "saved": "已儲存",
+    "saveFailed": "儲存失敗"
+  },
+  "diagnosis": {
+    "title": "智慧診療",
+    "subtitle": "登入後可存取智慧診療與控制台。",
+    "sections": {
+      "introTitle": "介紹",
+      "introText": "這是一個示例頁面，用於放置智慧診療相關內容。",
+      "consoleTitle": "控制台",
+      "consoleText": "點擊下方按鈕進入控制台。"
+    },
+    "actions": {
+      "backHome": "返回首頁",
+      "openConsole": "打開控制台"
+    }
+  },
+  "inspection": {
+    "title": "望診",
+    "description": "透過攝影機拍照示範望診流程（僅示範，無後端分析）。",
+    "defaultPrompt": "請對影像作基本的視覺觀察描述。",
+    "consentPrompt": "是否開啟攝影機以進行即時檢查？您可稍後在瀏覽器設定中變更權限。",
+    "captureCard": {
+      "title": "影像擷取",
+      "description": "開啟攝影機並拍照以作示範。"
+    },
+    "analysisCard": {
+      "title": "分析結果",
+      "description": "顯示已擷取的紀錄與提示詞。"
+    },
+    "noResults": "暫無結果",
+    "analyzing": "分析中...",
+    "promptLabel": "自訂提示詞",
+    "promptPlaceholder": "輸入提示詞",
+    "capturedImageAlt": "已擷取影像",
+    "analysisSuccess": "影像已記錄（示範，無後端分析）",
+    "analysisError": "處理影像時發生錯誤",
+    "unknownError": "未知錯誤",
+    "sessions": "會話",
+    "session": "會話",
+    "noSessions": "暫無會話",
+    "newSession": "新建會話",
+    "loadSessionError": "載入會話失敗",
+    "imageFileMissing": "缺少圖片檔",
+    "cameraPreview": "攝影機預覽",
+    "capture": "拍照",
+    "upload": "上傳圖片",
+    "sessionCleared": "已清空對話，下一條訊息將自動建立新會話。",
+    "cameraNotReady": "攝影機尚未就緒，請允許權限並等待左側預覽顯示。",
+    "cameraNoFrame": "暫時無法擷取畫面，請稍候再試。",
+    "uploadImage": "上傳圖片"
+  },
+  "olfaction": {
+    "title": "聞診",
+    "description": "可錄音或上傳音訊，顯示波形；可選輸入文字並與聲學線索聯合分析。",
+    "record": "開始錄音",
+    "stop": "停止",
+    "noAudio": "尚未錄製音訊",
+    "transcriptPlaceholder": "可選：輸入與音訊對應的文字或備註",
+    "hintIcons": "也可點擊上方圖示上傳或清空音訊。",
+    "uploadAudio": "上傳音訊",
+    "clearAudio": "清空音訊",
+    "transcript": "語音轉寫/備註",
+    "guidance": "請自然說話，並盡量降低背景噪音以獲得更好效果。"
+  },
+  "inquiry": {
+    "title": "問診",
+    "description": "問診佔位頁。"
+  },
+  "palpation": {
+    "title": "切診",
+    "description": "切診佔位頁。"
   }
 }

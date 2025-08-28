@@ -108,7 +108,7 @@ export default function QuerySettings() {
                 </Select>
                 <ResetButton
                   onClick={() => handleReset('mode')}
-                  title="Reset to default (Mix)"
+                  title={`${t('graphPanel.sideBar.settings.resetToDefault')} (${t('retrievePanel.querySettings.queryModeOptions.mix')})`}
                 />
               </div>
             </>
@@ -148,7 +148,7 @@ export default function QuerySettings() {
                 </Select>
                 <ResetButton
                   onClick={() => handleReset('response_type')}
-                  title="Reset to default (Multiple Paragraphs)"
+                  title={`${t('graphPanel.sideBar.settings.resetToDefault')} (${t('retrievePanel.querySettings.responseFormatOptions.multipleParagraphs')})`}
                 />
               </div>
             </>
@@ -188,7 +188,7 @@ export default function QuerySettings() {
                 />
                 <ResetButton
                   onClick={() => handleReset('top_k')}
-                  title="Reset to default"
+                  title={t('graphPanel.sideBar.settings.resetToDefault')}
                 />
               </div>
             </>
@@ -228,7 +228,7 @@ export default function QuerySettings() {
                 />
                 <ResetButton
                   onClick={() => handleReset('chunk_top_k')}
-                  title="Reset to default"
+                  title={t('graphPanel.sideBar.settings.resetToDefault')}
                 />
               </div>
             </>
@@ -268,7 +268,7 @@ export default function QuerySettings() {
                 />
                 <ResetButton
                   onClick={() => handleReset('max_entity_tokens')}
-                  title="Reset to default"
+                  title={t('graphPanel.sideBar.settings.resetToDefault')}
                 />
               </div>
             </>
@@ -308,7 +308,7 @@ export default function QuerySettings() {
                 />
                 <ResetButton
                   onClick={() => handleReset('max_relation_tokens')}
-                  title="Reset to default"
+                  title={t('graphPanel.sideBar.settings.resetToDefault')}
                 />
               </div>
             </>
@@ -348,7 +348,7 @@ export default function QuerySettings() {
                 />
                 <ResetButton
                   onClick={() => handleReset('max_total_tokens')}
-                  title="Reset to default"
+                  title={t('graphPanel.sideBar.settings.resetToDefault')}
                 />
               </div>
             </>

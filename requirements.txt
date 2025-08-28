@@ -1,0 +1,83 @@
+# 核心依赖
+lightrag-hku>=1.0.0
+numpy>=1.21.0
+pandas>=2.0.0
+scikit-learn>=1.0.0
+
+# 自然语言处理
+jieba>=0.42.1
+pkuseg>=1.2.0
+transformers>=4.20.0
+torch>=1.12.0
+
+# 知识图谱
+networkx>=2.8.0
+neo4j>=5.0.0
+rdflib>=6.0.0
+
+# 向量数据库
+faiss-cpu>=1.7.0
+qdrant-client>=1.0.0
+chromadb>=0.4.0
+
+# 文档处理
+PyPDF2>=3.0.0
+python-docx>=0.8.11
+openpyxl>=3.0.10
+Pillow>=9.0.0
+
+# Web框架
+fastapi>=0.100.0
+uvicorn>=0.20.0
+streamlit>=1.25.0
+
+# 数据库
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+redis>=4.0.0
+
+# 工具库
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+loguru>=0.6.0
+tqdm>=4.64.0
+
+# 中医药专业库
+tcm-ontology>=0.1.0
+chinese-herb-db>=0.1.0
+
+# 四诊系统专业依赖
+# 计算机视觉
+opencv-python>=4.8.0
+torchvision>=0.15.0
+albumentations>=1.3.0
+segmentation-models-pytorch>=0.3.0
+
+# 音频处理
+librosa>=0.10.0
+soundfile>=0.12.0
+torchaudio>=2.0.0
+transformers[torch]>=4.20.0
+
+# 信号处理
+scipy>=1.10.0
+pywt>=1.4.0
+numpy>=1.21.0
+
+# 自然语言处理
+jieba>=0.42.1
+pkuseg>=1.2.0
+spacy>=3.5.0
+
+# 传感器接口
+pyserial>=3.5
+pynput>=1.7.0
+
+# 测试
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+
+# 开发工具
+black>=22.0.0
+flake8>=5.0.0
+mypy>=1.0.0

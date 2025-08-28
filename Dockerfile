@@ -1,57 +1,57 @@
-# Build stage
-FROM python:3.11-slim AS builder
+# 使用Python 3.10官方镜像作为基础镜像
+FROM python:3.10-slim
 
+# 设置工作目录
 WORKDIR /app
 
-# Install Rust and required build dependencies
+# 设置环境变量
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+ENV DEBIAN_FRONTEND=noninteractive
+
+# 安装系统依赖
 RUN apt-get update && apt-get install -y \
-    curl \
     build-essential \
-    pkg-config \
-    && rm -rf /var/lib/apt/lists/* \
-    && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y \
-    && . $HOME/.cargo/env
+    curl \
+    git \
+    libpq-dev \
+    libffi-dev \
+    libssl-dev \
+    libxml2-dev \
+    libxslt1-dev \
+    zlib1g-dev \
+    libjpeg-dev \
+    libpng-dev \
+    libtiff-dev \
+    libwebp-dev \
+    libopenjp2-7-dev \
+    libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender-dev \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
 
-# Copy pyproject.toml and source code for dependency installation
-COPY pyproject.toml .
-COPY setup.py .
-COPY lightrag/ ./lightrag/
+# 复制requirements.txt并安装Python依赖
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
 
-# Install dependencies
-ENV PATH="/root/.cargo/bin:${PATH}"
-RUN pip install --user --no-cache-dir .
-RUN pip install --user --no-cache-dir .[api]
+# 复制项目文件
+COPY . .
 
-# Install depndencies for default storage
-RUN pip install --user --no-cache-dir nano-vectordb networkx
-# Install depndencies for default LLM
-RUN pip install --user --no-cache-dir openai ollama tiktoken
-# Install depndencies for default document loader
-RUN pip install --user --no-cache-dir pypdf2 python-docx python-pptx openpyxl
+# 创建必要的目录
+RUN mkdir -p /app/data /app/logs /app/cache
 
-# Final stage
-FROM python:3.11-slim
+# 设置权限
+RUN chmod +x /app/scripts/*.sh 2>/dev/null || true
 
-WORKDIR /app
+# 暴露端口
+EXPOSE 8000
 
-# Copy only necessary files from builder
-COPY --from=builder /root/.local /root/.local
-COPY ./lightrag ./lightrag
-COPY setup.py .
+# 健康检查
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
 
-RUN pip install ".[api]"
-# Make sure scripts in .local are usable
-ENV PATH=/root/.local/bin:$PATH
-
-# Create necessary directories
-RUN mkdir -p /app/data/rag_storage /app/data/inputs
-
-# Docker data directories
-ENV WORKING_DIR=/app/data/rag_storage
-ENV INPUT_DIR=/app/data/inputs
-
-# Expose the default port
-EXPOSE 9621
-
-# Set entrypoint
-ENTRYPOINT ["python", "-m", "lightrag.api.lightrag_server"]
+# 启动命令
+CMD ["python", "app.py"]

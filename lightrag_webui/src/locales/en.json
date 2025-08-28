@@ -16,6 +16,10 @@
     "themeToggle": {
       "switchToLight": "Switch to light theme",
       "switchToDark": "Switch to dark theme"
+    },
+    "languageToggle": {
+      "switchToEnglish": "Switch to English",
+      "switchToChinese": "Switch to Chinese"
     }
   },
   "login": {
@@ -36,7 +40,11 @@
     "cancel": "Cancel",
     "save": "Save",
     "saving": "Saving...",
-    "saveFailed": "Save failed"
+    "saveFailed": "Save failed",
+    "initializing": "Initializing...",
+    "close": "Close",
+    "increase": "Increase value",
+    "decrease": "Decrease value"
   },
   "documentPanel": {
     "clearDocuments": {
@@ -166,7 +174,8 @@
       "historyMessages": "History Messages",
       "errors": {
         "fetchFailed": "Failed to get pipeline status\n{{error}}"
-      }
+      },
+      "noActiveJob": "No active job"
     }
   },
   "graphPanel": {
@@ -412,5 +421,110 @@
     "prevPage": "Previous Page",
     "nextPage": "Next Page",
     "lastPage": "Last Page"
+  },
+  "home": {
+    "hero": {
+      "title": "Welcome to LightRAG",
+      "subtitle": "A lightweight RAG system with knowledge graph, retrieval, and more."
+    },
+    "actions": {
+      "getStarted": "Enter App",
+      "login": "Login",
+      "github": "GitHub"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "diagnosis": "Intelligent Diagnosis",
+    "console": "Console",
+    "inspection": "Inspection",
+    "olfaction": "Olfaction",
+    "inquiry": "Inquiry",
+    "palpation": "Palpation",
+    "modelSettings": "Model Settings"
+  },
+  "modelSettings": {
+    "title": "Model Settings",
+    "description": "Configure backend model and conversation behavior.",
+    "model": "Model",
+    "host": "LLM Host",
+    "stream": "Stream responses",
+    "systemPrompt": "System Prompt (Medical)",
+    "systemPromptPlaceholder": "Enter persistent instructions for medical chats (not shown to the model as user message).",
+    "olfactionTitle": "Olfaction (Audio) Settings",
+    "enableAudioEnrich": "Enable audio analysis enrichment",
+    "targetSampleRate": "Target sample rate (Hz)",
+    "saved": "Saved",
+    "saveFailed": "Save failed"
+  },
+  "diagnosis": {
+    "title": "Intelligent Diagnosis",
+    "subtitle": "Access intelligent diagnosis and console after login.",
+    "sections": {
+      "introTitle": "Introduction",
+      "introText": "This is a sample page to host intelligent diagnosis content.",
+      "consoleTitle": "Console",
+      "consoleText": "Click the button below to open the console."
+    },
+    "actions": {
+      "backHome": "Back to Home",
+      "openConsole": "Open Console"
+    }
+  },
+  "inspection": {
+    "title": "Inspection",
+    "description": "Capture images via camera for a demo of visual inspection (no backend analysis).",
+    "defaultPrompt": "Please provide a basic visual observation of the image.",
+    "consentPrompt": "Enable camera for real-time inspection? You can change this later in browser settings.",
+    "captureCard": {
+      "title": "Image Capture",
+      "description": "Open camera and capture a snapshot for demonstration."
+    },
+    "analysisCard": {
+      "title": "Analysis Results",
+      "description": "Display captured records and prompts."
+    },
+    "noResults": "No results yet",
+    "analyzing": "Analyzing...",
+    "promptLabel": "Custom Prompt",
+    "promptPlaceholder": "Enter a prompt",
+    "capturedImageAlt": "Captured image",
+    "analysisSuccess": "Image recorded (demo, no backend analysis)",
+    "analysisError": "An error occurred while processing the image",
+    "unknownError": "Unknown error",
+    "sessions": "Sessions",
+    "session": "Session",
+    "noSessions": "No sessions yet",
+    "newSession": "New Session",
+    "loadSessionError": "Failed to load session",
+    "imageFileMissing": "Image file missing",
+    "cameraPreview": "Camera preview",
+    "capture": "Capture",
+    "upload": "Upload",
+    "sessionCleared": "Conversation cleared. The next message will create a new session.",
+    "cameraNotReady": "Camera not ready. Allow permission and wait for the preview to appear.",
+    "cameraNoFrame": "Unable to capture a frame. Please wait a moment and try again.",
+    "uploadImage": "Upload image"
+  },
+  "olfaction": {
+    "title": "Olfaction",
+    "description": "Record or upload audio. We visualize the waveform and optionally combine your transcript with acoustic cues for analysis.",
+    "record": "Record",
+    "stop": "Stop",
+    "noAudio": "No audio recorded",
+    "transcriptPlaceholder": "Optional transcript or notes to accompany the audio",
+    "hintIcons": "You can also click the icons above to upload audio or clear inputs.",
+    "uploadAudio": "Upload audio",
+    "clearAudio": "Clear audio",
+    "transcript": "Transcript",
+    "guidance": "Speak naturally. For best results, keep background noise low."
+  },
+  "inquiry": {
+    "title": "Inquiry",
+    "description": "Placeholder page for inquiry."
+  },
+  "palpation": {
+    "title": "Palpation",
+    "description": "Placeholder page for palpation."
   }
 }

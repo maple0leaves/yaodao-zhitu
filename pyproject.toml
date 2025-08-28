@@ -75,6 +75,12 @@ api = [
     "pytz",
     "uvicorn",
 ]
+# New: optional audio feature dependencies for olfaction (闻诊)
+audio = [
+    "opensmile>=3.0.0",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.0",
+]
 
 [project.scripts]
 lightrag-server = "lightrag.api.lightrag_server:main"

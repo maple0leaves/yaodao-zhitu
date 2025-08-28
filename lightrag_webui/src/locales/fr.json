@@ -16,6 +16,10 @@
     "themeToggle": {
       "switchToLight": "Passer au thème clair",
       "switchToDark": "Passer au thème sombre"
+    },
+    "languageToggle": {
+      "switchToEnglish": "Passer en anglais",
+      "switchToChinese": "Basculer en chinois"
     }
   },
   "login": {
@@ -36,7 +40,11 @@
     "cancel": "Annuler",
     "save": "Sauvegarder",
     "saving": "Sauvegarde en cours...",
-    "saveFailed": "Échec de la sauvegarde"
+    "saveFailed": "Échec de la sauvegarde",
+    "initializing": "Initialisation...",
+    "close": "Fermer",
+    "increase": "Augmenter la valeur",
+    "decrease": "Diminuer la valeur"
   },
   "documentPanel": {
     "clearDocuments": {
@@ -166,7 +174,8 @@
       "historyMessages": "Historique des messages",
       "errors": {
         "fetchFailed": "Échec de la récupération de l'état du pipeline\n{{error}}"
-      }
+      },
+      "noActiveJob": "Aucun travail actif"
     }
   },
   "graphPanel": {
@@ -412,5 +421,108 @@
     "prevPage": "Page précédente",
     "nextPage": "Page suivante",
     "lastPage": "Dernière page"
+  },
+  "home": {
+    "hero": {
+      "title": "Bienvenue sur LightRAG",
+      "subtitle": "Un système RAG léger avec graphe de connaissances, récupération, et plus encore."
+    },
+    "actions": {
+      "getStarted": "Entrer dans l'application",
+      "login": "Connexion",
+      "github": "GitHub"
+    }
+  },
+  "nav": {
+    "home": "Accueil",
+    "diagnosis": "Diagnostic intelligent",
+    "console": "Console",
+    "inspection": "Inspection",
+    "olfaction": "Olfaction",
+    "inquiry": "Interrogatoire",
+    "palpation": "Palpation"
+  },
+  "diagnosis": {
+    "title": "Diagnostic intelligent",
+    "subtitle": "Accédez au diagnostic intelligent et à la console après connexion.",
+    "sections": {
+      "introTitle": "Introduction",
+      "introText": "Ceci est une page d'exemple pour héberger le contenu de diagnostic intelligent.",
+      "consoleTitle": "Console",
+      "consoleText": "Cliquez sur le bouton ci-dessous pour ouvrir la console."
+    },
+    "actions": {
+      "backHome": "Retour à l'accueil",
+      "openConsole": "Ouvrir la console"
+    }
+  },
+  "inspection": {
+    "title": "Inspection",
+    "description": "Capturer des images via la caméra pour une démo d'inspection visuelle (sans analyse backend).",
+    "defaultPrompt": "Veuillez fournir une observation visuelle de base de l'image.",
+    "consentPrompt": "Activer la caméra pour une inspection en temps réel ? Vous pouvez changer cela plus tard dans les paramètres du navigateur.",
+    "captureCard": {
+      "title": "Capture d'image",
+      "description": "Ouvrez la caméra et capturez une image pour la démonstration."
+    },
+    "analysisCard": {
+      "title": "Résultats de l'analyse",
+      "description": "Afficher les enregistrements capturés et les invites."
+    },
+    "noResults": "Aucun résultat pour le moment",
+    "analyzing": "Analyse en cours...",
+    "promptLabel": "Invite personnalisée",
+    "promptPlaceholder": "Saisissez une invite",
+    "capturedImageAlt": "Image capturée",
+    "analysisSuccess": "Image enregistrée (démo, sans analyse backend)",
+    "analysisError": "Une erreur est survenue lors du traitement de l'image",
+    "unknownError": "Erreur inconnue",
+    "cameraPreview": "Aperçu de la caméra",
+    "capture": "Capturer",
+    "upload": "Téléverser",
+    "sessionCleared": "Conversation cleared. The next message will create a new session.",
+    "cameraNotReady": "La caméra n'est pas prête. Autorisez la permission et attendez l'apparition de l'aperçu.",
+    "cameraNoFrame": "Impossible de capturer une image. Veuillez patienter un moment puis réessayer.",
+    "uploadImage": "Téléverser une image",
+    "sessions": "Sessions",
+    "session": "Session",
+    "noSessions": "Aucune session pour le moment",
+    "newSession": "Nouvelle session",
+    "loadSessionError": "Échec du chargement de la session"
+  },
+  "olfaction": {
+    "title": "Olfaction",
+    "description": "Enregistrez ou téléversez un audio, visualisez son onde et combinez éventuellement une transcription pour l'analyse.",
+    "record": "Enregistrer",
+    "stop": "Arrêter",
+    "noAudio": "Aucun audio enregistré",
+    "transcriptPlaceholder": "Transcription ou notes (optionnel)",
+    "hintIcons": "Vous pouvez aussi cliquer les icônes ci-dessus pour téléverser ou effacer l'audio.",
+    "uploadAudio": "Téléverser l'audio",
+    "clearAudio": "Effacer l'audio",
+    "transcript": "Transcription",
+    "guidance": "Parlez naturellement et réduisez le bruit de fond pour de meilleurs résultats."
+  },
+  "inquiry": {
+    "title": "Interrogatoire",
+    "description": "Page de remplacement pour l'interrogatoire."
+  },
+  "palpation": {
+    "title": "Palpation",
+    "description": "Page de remplacement pour la palpation."
+  },
+  "modelSettings": {
+    "title": "Paramètres du Modèle",
+    "description": "Configurer le modèle backend et le comportement de conversation.",
+    "model": "Modèle",
+    "host": "Hôte LLM",
+    "stream": "Réponses en flux",
+    "systemPrompt": "Invite système (médical)",
+    "systemPromptPlaceholder": "Instructions persistantes pour les conversations médicales.",
+    "olfactionTitle": "Paramètres Olfaction (Audio)",
+    "enableAudioEnrich": "Activer l'enrichissement par analyse audio",
+    "targetSampleRate": "Fréquence d'échantillonnage (Hz)",
+    "saved": "Enregistré",
+    "saveFailed": "Échec de l'enregistrement"
   }
 }

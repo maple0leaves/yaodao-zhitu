@@ -2,9 +2,9 @@
   "settings": {
     "language": "语言",
     "theme": "主题",
-    "light": "浅色",
-    "dark": "深色",
-    "system": "系统"
+    "light": "明亮",
+    "dark": "暗色",
+    "system": "跟随系统"
   },
   "header": {
     "documents": "文档",
@@ -16,6 +16,10 @@
     "themeToggle": {
       "switchToLight": "切换到浅色主题",
       "switchToDark": "切换到深色主题"
+    },
+    "languageToggle": {
+      "switchToEnglish": "切换到英文",
+      "switchToChinese": "切换到中文"
     }
   },
   "login": {
@@ -36,7 +40,11 @@
     "cancel": "取消",
     "save": "保存",
     "saving": "保存中...",
-    "saveFailed": "保存失败"
+    "saveFailed": "保存失败",
+    "initializing": "初始化中...",
+    "close": "关闭",
+    "increase": "增加数值",
+    "decrease": "减少数值"
   },
   "documentPanel": {
     "clearDocuments": {
@@ -166,7 +174,8 @@
       "historyMessages": "历史消息",
       "errors": {
         "fetchFailed": "获取流水线状态失败\n{{error}}"
-      }
+      },
+      "noActiveJob": "无活跃任务"
     }
   },
   "graphPanel": {
@@ -412,5 +421,110 @@
     "prevPage": "上一页",
     "nextPage": "下一页",
     "lastPage": "末页"
+  },
+  "home": {
+    "hero": {
+      "title": "欢迎使用 LightRAG",
+      "subtitle": "轻量级 RAG 系统，集知识图谱、检索等功能于一体。"
+    },
+    "actions": {
+      "getStarted": "进入应用",
+      "login": "登录",
+      "github": "GitHub"
+    }
+  },
+  "nav": {
+    "home": "首页",
+    "diagnosis": "智能诊疗",
+    "console": "控制台",
+    "inspection": "望诊",
+    "olfaction": "闻诊",
+    "inquiry": "问诊",
+    "palpation": "切诊",
+    "modelSettings": "模型设置"
+  },
+  "modelSettings": {
+    "title": "模型设置",
+    "description": "配置后端模型与对话行为。",
+    "model": "模型",
+    "host": "LLM 地址",
+    "stream": "流式输出",
+    "systemPrompt": "医疗对话前置提示",
+    "systemPromptPlaceholder": "为医疗对话设置长期有效的指令（不会作为用户消息发送）。",
+    "olfactionTitle": "闻诊（音频）设置",
+    "enableAudioEnrich": "启用音频分析增强提示",
+    "targetSampleRate": "目标采样率（Hz）",
+    "saved": "已保存",
+    "saveFailed": "保存失败"
+  },
+  "diagnosis": {
+    "title": "智能诊疗",
+    "subtitle": "登录后可访问智能诊疗功能与控制台。",
+    "sections": {
+      "introTitle": "介绍",
+      "introText": "这是一个示例页面，用于放置智能诊疗相关内容。",
+      "consoleTitle": "控制台",
+      "consoleText": "点击下方按钮进入控制台。"
+    },
+    "actions": {
+      "backHome": "返回首页",
+      "openConsole": "打开控制台"
+    }
+  },
+  "inspection": {
+    "title": "望诊",
+    "description": "通过摄像头拍照演示望诊流程（仅演示，无后端分析）。",
+    "defaultPrompt": "请对图像进行基本的视觉观察描述。",
+    "consentPrompt": "是否开启摄像头用于实时体格检查？您可以稍后在浏览器设置中更改权限。",
+    "captureCard": {
+      "title": "图像采集",
+      "description": "打开摄像头并拍照，用于演示。"
+    },
+    "analysisCard": {
+      "title": "分析结果",
+      "description": "展示已捕获记录与提示词。"
+    },
+    "noResults": "暂无结果",
+    "analyzing": "分析中...",
+    "promptLabel": "自定义提示词",
+    "promptPlaceholder": "输入提示词",
+    "capturedImageAlt": "已捕获图像",
+    "analysisSuccess": "图像已记录（演示，无后端分析）",
+    "analysisError": "处理图像时发生错误",
+    "unknownError": "未知错误",
+    "sessions": "会话",
+    "session": "会话",
+    "noSessions": "暂无会话",
+    "newSession": "新建会话",
+    "loadSessionError": "加载会话失败",
+    "imageFileMissing": "请先拍照或上传图片",
+    "cameraPreview": "摄像头预览",
+    "capture": "拍照",
+    "upload": "上传图片",
+    "sessionCleared": "已清空对话，下一条消息将自动创建新会话。",
+    "cameraNotReady": "摄像头未就绪，请先允许权限并等待左侧预览出现。",
+    "cameraNoFrame": "暂时无法抓取画面，请稍后再试。",
+    "uploadImage": "上传图片"
+  },
+  "olfaction": {
+    "title": "闻诊",
+    "description": "可录音或上传音频，展示波形；可选输入文本并与声学线索联合分析。",
+    "record": "开始录音",
+    "stop": "停止",
+    "noAudio": "尚未录制音频",
+    "transcriptPlaceholder": "可选：请输入与音频对应的文本或备注",
+    "hintIcons": "也可点击上方图标上传音频或清空输入。",
+    "uploadAudio": "上传音频",
+    "clearAudio": "清空音频",
+    "transcript": "语音转写/备注",
+    "guidance": "请自然说话，并尽量保持安静的环境以获得更好效果。"
+  },
+  "inquiry": {
+    "title": "问诊",
+    "description": "问诊占位页面。"
+  },
+  "palpation": {
+    "title": "切诊",
+    "description": "切诊占位页面。"
   }
 }

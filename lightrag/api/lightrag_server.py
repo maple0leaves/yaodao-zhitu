@@ -46,7 +46,10 @@ from lightrag.api.routers.document_routes import (
 )
 from lightrag.api.routers.query_routes import create_query_routes
 from lightrag.api.routers.graph_routes import create_graph_routes
+from lightrag.api.routers.diagnosis_routes import router as diagnosis_router
 from lightrag.api.routers.ollama_api import OllamaAPI
+from lightrag.api import create_medical_routes
+from lightrag.api.routers.medical_routes import initialize_medical_storage
 
 from lightrag.utils import logger, set_verbose_debug
 from lightrag.kg.shared_storage import (
@@ -216,6 +219,12 @@ def create_app(args):
         if origins_str == "*":
             return ["*"]
         return [origin.strip() for origin in origins_str.split(",")]
+
+    # Initialize medical storage for configured accounts at startup
+    try:
+        initialize_medical_storage()
+    except Exception as _e:
+        logger.warning(f"Failed to initialize medical storage: {_e}")
 
     # Add CORS middleware
     app.add_middleware(
@@ -464,10 +473,14 @@ def create_app(args):
     )
     app.include_router(create_query_routes(rag, api_key, args.top_k))
     app.include_router(create_graph_routes(rag, api_key))
+    app.include_router(diagnosis_router)
 
     # Add Ollama API routes
     ollama_api = OllamaAPI(rag, top_k=args.top_k, api_key=api_key)
     app.include_router(ollama_api.router, prefix="/api")
+
+    # Add Medical routes under /api
+    app.include_router(create_medical_routes(api_key), prefix="/api")
 
     @app.get("/")
     async def redirect_to_webui():
@@ -634,6 +647,17 @@ def create_app(args):
                 response.headers["Content-Type"] = "text/css"
 
             return response
+
+    # # START by zqwei 250820
+    # image_dir = Path("/home/te/intelligent_diagnosis/LightRAG/lightrag/imgs")
+    # # 检查图片目录是否存在，如果存在，则将其挂载到 "/imgs" URL 路径
+    # if image_dir.is_dir():
+    #     app.mount("/imgs", StaticFiles(directory=image_dir), name="images")
+    #     logger.info(f"✅ Image directory mounted: Serving files from '{image_dir}' at '/imgs'")
+    # else:
+    #     logger.warning(
+    #         f"⚠️ Image directory not found at '{image_dir}', skipping image mount. Please create it if you need to serve images.")
+    # # END by zqwei 250820
 
     # Webui mount webui/index.html
     static_dir = Path(__file__).parent / "webui"

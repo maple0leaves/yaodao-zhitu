@@ -57,6 +57,16 @@ interface SettingsState {
   querySettings: Omit<QueryRequest, 'query'>
   updateQuerySettings: (settings: Partial<QueryRequest>) => void
 
+  // Medical chat system prompt setting
+  medicalSystemPrompt: string
+  setMedicalSystemPrompt: (prompt: string) => void
+
+  // Olfaction/audio settings (frontend stored, synced to backend model settings)
+  enableAudioEnrich: boolean
+  setEnableAudioEnrich: (v: boolean) => void
+  targetSampleRate: number
+  setTargetSampleRate: (n: number) => void
+
   // Auth settings
   apiKey: string | null
   setApiKey: (key: string | null) => void
@@ -127,6 +137,13 @@ const useSettingsStoreBase = create<SettingsState>()(
         enable_rerank: true
       },
 
+      // New: medical system prompt default
+      medicalSystemPrompt: '',
+
+      // New: olfaction defaults
+      enableAudioEnrich: true,
+      targetSampleRate: 16000,
+
       setTheme: (theme: Theme) => set({ theme }),
 
       setLanguage: (language: Language) => {
@@ -194,6 +211,13 @@ const useSettingsStoreBase = create<SettingsState>()(
         }))
       },
 
+      // New: setter for medical system prompt
+      setMedicalSystemPrompt: (prompt: string) => set({ medicalSystemPrompt: prompt }),
+
+      // New: setters for olfaction settings
+      setEnableAudioEnrich: (v: boolean) => set({ enableAudioEnrich: v }),
+      setTargetSampleRate: (n: number) => set({ targetSampleRate: n }),
+
       setShowFileName: (show: boolean) => set({ showFileName: show }),
       setShowLegend: (show: boolean) => set({ showLegend: show }),
       setDocumentsPageSize: (size: number) => set({ documentsPageSize: size })
@@ -201,7 +225,7 @@ const useSettingsStoreBase = create<SettingsState>()(
     {
       name: 'settings-storage',
       storage: createJSONStorage(() => localStorage),
-      version: 17,
+      version: 18,
       migrate: (state: any, version: number) => {
         if (version < 2) {
           state.showEdgeLabel = false
@@ -293,6 +317,10 @@ const useSettingsStoreBase = create<SettingsState>()(
           if (state.querySettings) {
             state.querySettings.history_turns = 0
           }
+        }
+        if (version < 18) {
+          state.enableAudioEnrich = true
+          state.targetSampleRate = 16000
         }
         return state
       }

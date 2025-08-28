@@ -16,6 +16,10 @@
     "themeToggle": {
       "switchToLight": "التحويل إلى السمة الفاتحة",
       "switchToDark": "التحويل إلى السمة الداكنة"
+    },
+    "languageToggle": {
+      "switchToEnglish": "التبديل إلى الإنجليزية",
+      "switchToChinese": "التبديل إلى الصينية"
     }
   },
   "login": {
@@ -36,7 +40,11 @@
     "cancel": "إلغاء",
     "save": "حفظ",
     "saving": "جارٍ الحفظ...",
-    "saveFailed": "فشل الحفظ"
+    "saveFailed": "فشل الحفظ",
+    "initializing": "جاري التهيئة...",
+    "close": "إغلاق",
+    "increase": "زيادة القيمة",
+    "decrease": "إنقاص القيمة"
   },
   "documentPanel": {
     "clearDocuments": {
@@ -166,7 +174,8 @@
       "historyMessages": "سجل الرسائل",
       "errors": {
         "fetchFailed": "فشل في جلب حالة خط المعالجة\n{{error}}"
-      }
+      },
+      "noActiveJob": "لا توجد مهمة نشطة"
     }
   },
   "graphPanel": {
@@ -412,5 +421,108 @@
     "prevPage": "الصفحة السابقة",
     "nextPage": "الصفحة التالية",
     "lastPage": "الصفحة الأخيرة"
+  },
+  "home": {
+    "hero": {
+      "title": "مرحبًا بك في LightRAG",
+      "subtitle": "نظام RAG خفيف مع رسم بياني للمعرفة واسترجاع والمزيد."
+    },
+    "actions": {
+      "getStarted": "ادخل إلى التطبيق",
+      "login": "تسجيل الدخول",
+      "github": "GitHub"
+    }
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "diagnosis": "التشخيص الذكي",
+    "console": "لوحة التحكم",
+    "inspection": "الفحص بالنظر",
+    "olfaction": "الشم",
+    "inquiry": "الاستجواب",
+    "palpation": "الجس"
+  },
+  "diagnosis": {
+    "title": "التشخيص الذكي",
+    "subtitle": "الوصول إلى التشخيص الذكي ولوحة التحكم بعد تسجيل الدخول.",
+    "sections": {
+      "introTitle": "مقدمة",
+      "introText": "هذه صفحة نموذجية لاستضافة محتوى التشخيص الذكي.",
+      "consoleTitle": "لوحة التحكم",
+      "consoleText": "انقر الزر أدناه لفتح لوحة التحكم."
+    },
+    "actions": {
+      "backHome": "العودة إلى الرئيسية",
+      "openConsole": "فتح لوحة التحكم"
+    }
+  },
+  "inspection": {
+    "title": "الفحص بالنظر",
+    "description": "التقاط صور عبر الكاميرا لعرض تجريبي للفحص البصري (بدون تحليل خلفي).",
+    "defaultPrompt": "يرجى تقديم ملاحظة بصرية أساسية للصورة.",
+    "consentPrompt": "تفعيل الكاميرا للفحص في الوقت الفعلي؟ يمكنك تغيير ذلك لاحقًا من إعدادات المتصفح.",
+    "captureCard": {
+      "title": "التقاط الصورة",
+      "description": "افتح الكاميرا والتقط صورة للعرض."
+    },
+    "analysisCard": {
+      "title": "نتائج التحليل",
+      "description": "عرض السجلات الملتقطة والمطالبات."
+    },
+    "noResults": "لا توجد نتائج بعد",
+    "analyzing": "جارٍ التحليل...",
+    "promptLabel": "موجه مخصص",
+    "promptPlaceholder": "أدخل موجهًا",
+    "capturedImageAlt": "صورة ملتقطة",
+    "analysisSuccess": "تم تسجيل الصورة (عرض توضيحي، بدون تحليل خلفي)",
+    "analysisError": "حدث خطأ أثناء معالجة الصورة",
+    "unknownError": "خطأ غير معروف",
+    "cameraPreview": "معاينة الكاميرا",
+    "capture": "التقاط",
+    "upload": "رفع",
+    "sessionCleared": "تم مسح المحادثة. ستنشئ الرسالة التالية جلسة جديدة.",
+    "cameraNotReady": "الكاميرا غير جاهزة. الرجاء السماح بالإذن والانتظار حتى يظهر المعاينة.",
+    "cameraNoFrame": "تعذر التقاط إطار. يرجى الانتظار قليلاً والمحاولة مرة أخرى.",
+    "uploadImage": "رفع صورة",
+    "sessions": "الجلسات",
+    "session": "جلسة",
+    "noSessions": "لا توجد جلسات بعد",
+    "newSession": "جلسة جديدة",
+    "loadSessionError": "فشل في تحميل الجلسة"
+  },
+  "olfaction": {
+    "title": "الشم",
+    "description": "سجل أو ارفع ملفًا صوتيًا، سنعرض شكل الموجة ونمزج (اختياريًا) النص المفرغ مع الإشارات الصوتية للتحليل.",
+    "record": "بدء التسجيل",
+    "stop": "إيقاف",
+    "noAudio": "لا يوجد تسجيل صوتي بعد",
+    "transcriptPlaceholder": "اختياري: أدخل تفريغًا أو ملاحظات مرافقة للصوت",
+    "hintIcons": "يمكنك أيضًا استخدام الأيقونات أعلاه لرفع الصوت أو مسح الإدخال.",
+    "uploadAudio": "رفع صوت",
+    "clearAudio": "مسح الصوت",
+    "transcript": "التفريغ",
+    "guidance": "تحدث بشكل طبيعي وخفّض الضجيج المحيط للحصول على نتائج أفضل."
+  },
+  "inquiry": {
+    "title": "الاستجواب",
+    "description": "صفحة بديلة للاستجواب."
+  },
+  "palpation": {
+    "title": "الجس",
+    "description": "صفحة بديلة للجس."
+  },
+  "modelSettings": {
+    "title": "إعدادات النموذج",
+    "description": "تكوين نموذج الخلفية وسلوك المحادثة.",
+    "model": "النموذج",
+    "host": "مضيف LLM",
+    "stream": "استجابات متدفقة",
+    "systemPrompt": "موجه النظام (طبي)",
+    "systemPromptPlaceholder": "أدخل تعليمات دائمة لمحادثات الطب (لا تُعرض كنص مستخدم).",
+    "olfactionTitle": "إعدادات الشم (الصوت)",
+    "enableAudioEnrich": "تمكين تعزيز التحليل الصوتي",
+    "targetSampleRate": "معدل أخذ العينات المستهدف (هرتز)",
+    "saved": "تم الحفظ",
+    "saveFailed": "فشل الحفظ"
   }
 }

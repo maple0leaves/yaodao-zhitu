@@ -1,4 +1,4 @@
-import { HashRouter as Router, Routes, Route, useNavigate } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route, useNavigate, Navigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useAuthStore } from '@/stores/state'
 import { navigationService } from '@/services/navigation'
@@ -6,6 +6,13 @@ import { Toaster } from 'sonner'
 import App from './App'
 import LoginPage from '@/features/LoginPage'
 import ThemeProvider from '@/components/ThemeProvider'
+import HomePage from '@/features/HomePage'
+import SmartDiagnosis from '@/features/SmartDiagnosis'
+import InspectionPage from '@/features/InspectionPage'
+import OlfactionPage from '@/features/OlfactionPage'
+import InquiryPage from '@/features/InquiryPage'
+import PalpationPage from '@/features/PalpationPage'
+import ModelSettingsPage from '@/features/ModelSettingsPage'
 
 const AppContent = () => {
   const [initializing, setInitializing] = useState(true)
@@ -48,17 +55,6 @@ const AppContent = () => {
     }
   }, [isAuthenticated])
 
-  // Redirect effect for protected routes
-  useEffect(() => {
-    if (!initializing && !isAuthenticated) {
-      const currentPath = window.location.hash.slice(1);
-      if (currentPath !== '/login') {
-        console.log('Not authenticated, redirecting to login');
-        navigate('/login');
-      }
-    }
-  }, [initializing, isAuthenticated, navigate]);
-
   // Show nothing while initializing
   if (initializing) {
     return null
@@ -66,11 +62,22 @@ const AppContent = () => {
 
   return (
     <Routes>
+      {/* Public home */}
+      <Route path="/" element={<HomePage />} />
+
+      {/* Auth routes */}
       <Route path="/login" element={<LoginPage />} />
-      <Route
-        path="/*"
-        element={isAuthenticated ? <App /> : null}
-      />
+      <Route path="/app/*" element={isAuthenticated ? <App /> : <Navigate to="/login" replace />} />
+
+      <Route path="/diagnosis" element={isAuthenticated ? <SmartDiagnosis /> : <Navigate to="/login" replace />} />
+      <Route path="/diagnosis/inspection" element={isAuthenticated ? <InspectionPage /> : <Navigate to="/login" replace />} />
+      <Route path="/diagnosis/olfaction" element={isAuthenticated ? <OlfactionPage /> : <Navigate to="/login" replace />} />
+      <Route path="/diagnosis/inquiry" element={isAuthenticated ? <InquiryPage /> : <Navigate to="/login" replace />} />
+      <Route path="/diagnosis/palpation" element={isAuthenticated ? <PalpationPage /> : <Navigate to="/login" replace />} />
+      <Route path="/diagnosis/settings" element={isAuthenticated ? <ModelSettingsPage /> : <Navigate to="/login" replace />} />
+
+      {/* Fallback */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

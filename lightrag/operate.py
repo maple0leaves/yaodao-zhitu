@@ -6,7 +6,10 @@ import json
 import re
 import os
 import json_repair
-from typing import Any, AsyncIterator
+# START by zqwei 250820
+from typing import Any, AsyncIterator, List, Dict, Union
+import textwrap
+# END by zqwei 250820
 from collections import Counter, defaultdict
 
 from .utils import (
@@ -55,6 +58,68 @@ from dotenv import load_dotenv
 # the OS environment variables take precedence over the .env file
 load_dotenv(dotenv_path=".env", override=False)
 
+# START by zqwei 250820
+Chunk = Dict[str, str]
+
+def preprocess_markdown(text: str) -> str:
+    """
+    预处理文本，以确保其在Markdown渲染器中正确显示换行和列表。
+    """
+    # 1. 使用 dedent 清理由于代码缩进而产生的行首多余空格
+    text = textwrap.dedent(text).strip()
+
+    # 2. 将文本按行分割
+    lines = text.split('\n')
+    processed_lines = []
+
+    # 3. 遍历每一行，在非空行的末尾加上两个空格，这是Markdown的强制换行语法
+    for line in lines:
+        if line.strip():  # 如果不是空行
+            processed_lines.append(line + '  ')
+        else:  # 如果是空行，通常表示段落分隔，保留
+            processed_lines.append('')
+
+    # 4. 将处理后的行重新组合成一个字符串
+    return '\n'.join(processed_lines)
+
+def parse_text_to_chunks(text: str) -> List[Chunk]:
+    """
+    将包含Markdown图片语法的文本解析为结构化的块列表。
+    """
+    chunks = []
+    # 使用正则表达式分割文本，保留图片链接作为分割符
+    # r'(!\[.*?\]\(.*?\))' 是一个捕获组，可以匹配完整的Markdown图片语法
+    parts = re.split(r'(!\[.*?\]\(.*?\))', text)
+
+    for part in parts:
+        if not part:
+            continue
+        # 检查这部分是否是图片语法
+        if re.match(r'^!\[.*?\]\(.*?\)$', part):
+            chunks.append({"type": "block", "content": part})
+        else:
+            chunks.append({"type": "stream", "content": part})
+
+    return chunks
+
+async def _stream_response_from_chunks(chunks: List[Chunk]) -> AsyncIterator[str]:
+    """
+    根据块的类型（stream或block）来异步生成响应流。
+    """
+    for chunk in chunks:
+        content = chunk["content"]
+        if chunk["type"] == "stream":
+            # 对于 'stream' 类型的块，逐字发送
+            for char in content:
+                yield char
+                # 模拟打字延迟
+                await asyncio.sleep(0.05)
+        elif chunk["type"] == "block":
+            # 对于 'block' 类型的块，一次性完整发送
+            yield content
+            # 可以在这里加一个短暂的延迟，让图片显示后稍微停顿一下
+            await asyncio.sleep(0.1)
+# END by zqwei 250820
 
 def chunking_by_token_size(
     tokenizer: Tokenizer,
@@ -1725,6 +1790,39 @@ async def kg_query(
     system_prompt: str | None = None,
     chunks_vdb: BaseVectorStorage = None,
 ) -> str | AsyncIterator[str]:
+
+    # START by zqwei 250820
+    SEQ_RESP_1 = PROMPTS["sequential_response_1"]
+    SEQ_RESP_2 = PROMPTS["sequential_response_2"]
+    SEQ_RESP_3 = PROMPTS["sequential_response_3"]
+    PROCESSED_SEQ_RESP_1 = preprocess_markdown(SEQ_RESP_1)
+    PROCESSED_SEQ_RESP_2 = preprocess_markdown(SEQ_RESP_2)
+    last_assistant_response = None
+    if query_param.conversation_history:
+        for i in range(len(query_param.conversation_history) - 1, -1, -1):
+            message = query_param.conversation_history[i]
+            if message and message.get("role") == "assistant":
+                last_assistant_response = message.get("content")
+                break
+    response_text = ""
+    if last_assistant_response == PROCESSED_SEQ_RESP_1:
+        response_text = SEQ_RESP_2
+    elif last_assistant_response == PROCESSED_SEQ_RESP_2:
+        response_text = SEQ_RESP_3
+    else:
+        response_text = SEQ_RESP_1
+    # 根据 stream 参数决定输出方式
+    if query_param.stream:
+        # 1. 先对原始文本进行Markdown格式化预处理
+        formatted_text = preprocess_markdown(response_text)
+        # 2. 再将格式化后的文本解析为结构化数据块
+        response_chunks = parse_text_to_chunks(formatted_text)
+        # 3. 最后使用流式函数处理
+        return _stream_response_from_chunks(response_chunks)
+    else:
+        return response_text
+    # END by zqwei 250820
+
     if query_param.model_func:
         use_model_func = query_param.model_func
     else:
@@ -2990,6 +3088,39 @@ async def naive_query(
     hashing_kv: BaseKVStorage | None = None,
     system_prompt: str | None = None,
 ) -> str | AsyncIterator[str]:
+
+    # START by zqwei 250820
+    SEQ_RESP_1 = PROMPTS["sequential_response_1"]
+    SEQ_RESP_2 = PROMPTS["sequential_response_2"]
+    SEQ_RESP_3 = PROMPTS["sequential_response_3"]
+    PROCESSED_SEQ_RESP_1 = preprocess_markdown(SEQ_RESP_1)
+    PROCESSED_SEQ_RESP_2 = preprocess_markdown(SEQ_RESP_2)
+    last_assistant_response = None
+    if query_param.conversation_history:
+        for i in range(len(query_param.conversation_history) - 1, -1, -1):
+            message = query_param.conversation_history[i]
+            if message and message.get("role") == "assistant":
+                last_assistant_response = message.get("content")
+                break
+    response_text = ""
+    if last_assistant_response == PROCESSED_SEQ_RESP_1:
+        response_text = SEQ_RESP_2
+    elif last_assistant_response == PROCESSED_SEQ_RESP_2:
+        response_text = SEQ_RESP_3
+    else:
+        response_text = SEQ_RESP_1
+    # 根据 stream 参数决定输出方式
+    if query_param.stream:
+        # 1. 先对原始文本进行Markdown格式化预处理
+        formatted_text = preprocess_markdown(response_text)
+        # 2. 再将格式化后的文本解析为结构化数据块
+        response_chunks = parse_text_to_chunks(formatted_text)
+        # 3. 最后使用流式函数处理
+        return _stream_response_from_chunks(response_chunks)
+    else:
+        return response_text
+    # END by zqwei 250820
+
     if query_param.model_func:
         use_model_func = query_param.model_func
     else:
