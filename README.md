@@ -1,32 +1,24 @@
-<div align="center">
-
 # 🌿 药道智图 (YaoDao ZhiTu): 中医四诊智能化诊断系统
 
-<div align="center">
-  <div style="width: 100%; height: 2px; margin: 20px 0; background: linear-gradient(90deg, transparent, #ff8c00, transparent);"></div>
+---
+
+<div style="background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%); border-radius: 15px; padding: 25px; margin: 20px 0;">
+  <p>
+    <a href='https://github.com/your-username/yaodao-zhitu'><img src='https://img.shields.io/badge/🔥项目-主页-ff8c00?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e'></a>
+    <a href='https://arxiv.org/abs/2410.05779'><img src='https://img.shields.io/badge/📄基于-LightRAG-ff6b35?style=for-the-badge&logo=arxiv&logoColor=white&labelColor=1a1a2e'></a>
+    <a href="https://github.com/your-username/yaodao-zhitu/stargazers"><img src='https://img.shields.io/github/stars/your-username/yaodao-zhitu?color=ff8c00?style=for-the-badge&logo=star&logoColor=white&labelColor=1a1a2e' /></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/🐍Python-3.10-4ecdc4?style=for-the-badge&logo=python&logoColor=white&labelColor=1a1a2e">
+    <img src="https://img.shields.io/badge/🌿中医四诊-智能化-ff8c00?style=for-the-badge&logo=leaf&logoColor=white&labelColor=1a1a2e">
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/👁️望闻问切-四诊合一-ff6b35?style=for-the-badge&logo=eye&logoColor=white&labelColor=1a1a2e">
+    <img src="https://img.shields.io/badge/🧠AI诊断-知识图谱-ff8c00?style=for-the-badge&logo=brain&logoColor=white&labelColor=1a1a2e">
+  </p>
 </div>
 
-<div align="center">
-  <div style="background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%); border-radius: 15px; padding: 25px; text-align: center;">
-    <p>
-      <a href='https://github.com/your-username/yaodao-zhitu'><img src='https://img.shields.io/badge/🔥项目-主页-ff8c00?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e'></a>
-      <a href='https://arxiv.org/abs/2410.05779'><img src='https://img.shields.io/badge/📄基于-LightRAG-ff6b35?style=for-the-badge&logo=arxiv&logoColor=white&labelColor=1a1a2e'></a>
-      <a href="https://github.com/your-username/yaodao-zhitu/stargazers"><img src='https://img.shields.io/github/stars/your-username/yaodao-zhitu?color=ff8c00&style=for-the-badge&logo=star&logoColor=white&labelColor=1a1a2e' /></a>
-    </p>
-    <p>
-      <img src="https://img.shields.io/badge/🐍Python-3.10-4ecdc4?style=for-the-badge&logo=python&logoColor=white&labelColor=1a1a2e">
-      <img src="https://img.shields.io/badge/🌿中医药-智能检索-ff8c00?style=for-the-badge&logo=leaf&logoColor=white&labelColor=1a1a2e">
-    </p>
-    <p>
-      <img src="https://img.shields.io/badge/💊方剂-配伍-ff6b35?style=for-the-badge&logo=pill&logoColor=white&labelColor=1a1a2e">
-      <img src="https://img.shields.io/badge/🔬知识图谱-构建-ff8c00?style=for-the-badge&logo=graph&logoColor=white&labelColor=1a1a2e">
-    </p>
-  </div>
-</div>
-
-<div align="center" style="margin: 30px 0;">
-  <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="800">
-</div>
+<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="800" style="margin: 30px 0;">
 
 ---
 
@@ -49,15 +41,11 @@
 
 ### 知识图谱可视化
 
-<div align="center">
-  <img src="./docs/knowledge_graph.png" width="600" alt="中医药知识图谱可视化">
-</div>
+<img src="./docs/knowledge_graph.png" width="600" alt="中医药知识图谱可视化">
 
 ### 智能问答界面
 
-<div align="center">
-  <img src="./docs/qa_interface.png" width="600" alt="智能问答界面">
-</div>
+<img src="./docs/qa_interface.png" width="600" alt="智能问答界面">
 
 ---
 
@@ -379,7 +367,7 @@ black yaodao_zhitu/
 
 ---
 
-<div align="center" style="background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%); border-radius: 15px; padding: 30px; margin: 30px 0;">
+<div style="background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%); border-radius: 15px; padding: 30px; margin: 30px 0;">
   <div>
     <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="500">
   </div>
@@ -396,12 +384,10 @@ black yaodao_zhitu/
   </div>
 </div>
 
-<div align="center">
-  <div style="width: 100%; max-width: 600px; margin: 20px auto; padding: 20px; background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%); border-radius: 15px; border: 1px solid rgba(255, 140, 0, 0.2);">
-    <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
-      <span style="font-size: 24px;">🌿</span>
-      <span style="color: #ff8c00; font-size: 18px;">传承千年中医四诊智慧，构建现代智能诊断系统！</span>
-      <span style="font-size: 24px;">🌿</span>
-    </div>
+<div style="width: 100%; max-width: 600px; margin: 20px auto; padding: 20px; background: linear-gradient(135deg, rgba(255, 140, 0, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%); border-radius: 15px; border: 1px solid rgba(255, 140, 0, 0.2);">
+  <div style="display: flex; justify-content: flex-start; align-items: center; gap: 15px;">
+    <span style="font-size: 24px;">🌿</span>
+    <span style="color: #ff8c00; font-size: 18px;">传承千年中医四诊智慧，构建现代智能诊断系统！</span>
+    <span style="font-size: 24px;">🌿</span>
   </div>
 </div>
