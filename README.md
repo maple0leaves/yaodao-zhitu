@@ -39,13 +39,13 @@
 
 ## 🎨 界面展示
 
-### 知识图谱可视化
+### 登录界面
 
-<img src="./docs/knowledge_graph.png" width="600" alt="中医药知识图谱可视化">
+<img src="./login.png" width="600" alt="系统登录界面">
 
-### 智能问答界面
+### 功能展示
 
-<img src="./docs/qa_interface.png" width="600" alt="智能问答界面">
+<img src="./fun.png" width="600" alt="系统功能展示">
 
 ---
 
