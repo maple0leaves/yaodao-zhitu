@@ -60,7 +60,7 @@ torchaudio>=2.0.0
 transformers[torch]>=4.20.0
 
 # 信号处理
-scipy>=1.10.0
+scipy>=1.15.3
 pywt>=1.4.0
 numpy>=1.21.0
 
