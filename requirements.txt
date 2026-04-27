@@ -74,7 +74,7 @@ pyserial>=3.5
 pynput>=1.7.0
 
 # 测试
-pytest>=7.0.0
+pytest>=9.0.3
 pytest-asyncio>=0.21.0
 
 # 开发工具
