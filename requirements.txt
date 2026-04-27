@@ -21,7 +21,7 @@ qdrant-client>=1.0.0
 chromadb>=0.4.0
 
 # 文档处理
-PyPDF2>=3.0.0
+PyPDF2>=3.0.1
 python-docx>=0.8.11
 openpyxl>=3.0.10
 Pillow>=9.0.0
